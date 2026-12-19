@@ -14,17 +14,6 @@
       "description": "Dịch truyện bằng Google Translate qua API Cloudflare Worker của riêng bạn.",
       "type": "translate",
       "locale": "vi_VN"
-    },
-    {
-      "name": "EverAI TTS",
-      "author": "me",
-      "path": "https://raw.githubusercontent.com/Khang-ayart/Tao-Translate/refs/heads/main/everai-tts/plugin.zip",
-      "version": 1,
-      "source": "https://everai.vn",
-      "icon": "https://raw.githubusercontent.com/Khang-ayart/Tao-Translate/refs/heads/main/everai-tts/icon.png",
-      "description": "Đọc truyện bằng giọng EverAI. Cần API key tạo tại everai.vn/api.",
-      "type": "tts",
-      "locale": "vi_VN"
     }
   ]
 }

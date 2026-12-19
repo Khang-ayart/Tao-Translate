@@ -73,14 +73,3 @@ Google hay chặn Worker (lỗi "HTTP 429") vì IP của Cloudflare dùng chung.
 
 - API dùng điểm cuối web miễn phí của Google Translate, không phải Cloud Translation chính thức. Không có cam kết ổn định và có thể bị giới hạn nếu dùng rất nhiều. Muốn ổn định hơn thì chuyển sang API chính thức có key.
 - Google Translate dịch máy móc, không từ chối nội dung. Ô `nsfw` trong `plugin.json` chỉ là nhãn phân loại extension, không ảnh hưởng việc dịch.
-
-## Đọc truyện bằng giọng EverAI (extension TTS)
-
-1. Tạo API key tại https://everai.vn/api (đăng nhập, mục API). Key này của riêng bạn, mỗi ký tự đọc sẽ tốn credit.
-2. Trong vBook, cài **EverAI TTS** từ cùng kho extension ở trên (loại TTS).
-3. Mở cài đặt extension, dán **API key**. Có thể dán thêm **mã giọng tùy chỉnh** (voice_code của giọng clone). Mã giọng lấy ở everai.vn/voice-cloning, nút "ID" cạnh tên giọng.
-4. Chọn giọng đọc trong vBook.
-
-Lưu ý:
-- Giọng Echo, Nova, Onyx tốn ít credit hơn giọng cao cấp (theo tài liệu EverAI: 100 so với 1.000 credit mỗi 1.000 ký tự). Bạn nên xem bảng giá trên everai.vn trước khi đọc cả bộ truyện.
-- EverAI tạo âm thanh theo kiểu "gửi yêu cầu rồi chờ", nên mỗi câu mất vài giây. Extension đã đặt tải trước 3 câu chạy song song. Nếu bị chặn do gửi quá nhanh, hạ `preload_size` xuống 1 hoặc 2.
