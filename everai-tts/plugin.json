@@ -1,0 +1,38 @@
+{
+  "metadata": {
+    "name": "EverAI TTS",
+    "author": "me",
+    "version": 1,
+    "source": "https://everai.vn",
+    "description": "Đọc truyện bằng giọng EverAI (tiếng Việt, Anh, Trung, Nhật, Hàn...). Cần API key tạo tại everai.vn/api.",
+    "locale": "vi_VN",
+    "regexp": "",
+    "type": "tts",
+    "nsfw": false,
+    "encrypt": false
+  },
+  "script": {
+    "voice": "voice.js",
+    "tts": "tts.js"
+  },
+  "config": {
+    "api_key": {
+      "title": "API key EverAI (tạo tại everai.vn/api)",
+      "default": "",
+      "mode": "input"
+    },
+    "custom_voice": {
+      "title": "Mã giọng tùy chỉnh (voice_code), bỏ trống nếu không dùng",
+      "default": "",
+      "mode": "input"
+    },
+    "model_id": {
+      "title": "Model (everai-v1.6, everai-v2.0...). Chỉ áp dụng cho giọng chuẩn",
+      "default": "everai-v1.6",
+      "mode": "input"
+    },
+    "preload_size": 3,
+    "preload_parallel": true,
+    "max_length": 300
+  }
+}
