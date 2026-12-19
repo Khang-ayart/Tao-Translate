@@ -1,0 +1,19 @@
+{
+  "metadata": {
+    "author": "me",
+    "description": "Kho extension dịch của tôi"
+  },
+  "data": [
+    {
+      "name": "Google Dịch (API riêng)",
+      "author": "me",
+      "path": "https://raw.githubusercontent.com/Khang-ayart/Tao-Translate/refs/heads/main/google-translate/plugin.zip",
+      "version": 2,
+      "source": "https://translate.google.com",
+      "icon": "https://raw.githubusercontent.com/Khang-ayart/Tao-Translate/refs/heads/main/google-translate/icon.png",
+      "description": "Dịch truyện bằng Google Translate qua API Cloudflare Worker của riêng bạn.",
+      "type": "translate",
+      "locale": "vi_VN"
+    }
+  ]
+}

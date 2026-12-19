@@ -1,0 +1,166 @@
+dòng 1: định dạng hỏng (không có " = "): =chính ngươi他
+dòng 80: khóa 1 chữ: 京 = kinh
+dòng 92: khóa 1 chữ: 人 = người | mọi người
+dòng 93: đại từ, để Google tự xử lý: 人们 = mọi người
+dòng 94: đại từ, để Google tự xử lý: 人家 = người ta | người khác
+dòng 98: khóa 1 chữ: 他 = hắn
+dòng 99: định dạng hỏng (không có " = "): 他人=hắn
+dòng 100: định dạng hỏng (không có " = "): 他们=người khác
+dòng 101: đại từ, để Google tự xử lý: 他们 = bọn họ | chúng nó | bọn chúng | họ
+dòng 102: đại từ, để Google tự xử lý: 他俩 = hai người họ
+dòng 127: khóa 1 chữ: 伯 = bá
+dòng 138: định dạng hỏng (không có " = "): 你=bọn hắn|chúng nó|bọn chúng|họ
+dòng 139: khóa 1 chữ: 你 = ngươi
+dòng 140: định dạng hỏng (không có " = "): 你们=ngươi
+dòng 141: đại từ, để Google tự xử lý: 你们 = các ngươi | các người | các ông | các bà | các anh | các chị | mọi người
+dòng 142: đại từ, để Google tự xử lý: 你俩 = hai người
+dòng 147: khóa 1 chữ: 侄 = chất
+dòng 162: khóa 1 chữ: 俺 = ta
+dòng 163: đại từ, để Google tự xử lý: 俺们 = chúng ta
+dòng 164: khóa 1 chữ: 儿 = nhi
+dòng 168: khóa 1 chữ: 兄 = huynh
+dòng 202: định dạng hỏng (không có " = "): 别人=các ngươi|các người|các ông|các bà|các anh|các chị|mọi người
+dòng 203: đại từ, để Google tự xử lý: 别人 = người khác | kẻ khác | người ta
+dòng 276: khóa 1 chữ: 区 = khu
+dòng 294: khóa 1 chữ: 卿 = khanh
+dòng 300: khóa 1 chữ: 县 = huyện
+dòng 313: khóa 1 chữ: 叔 = thúc
+dòng 318: khóa 1 chữ: 司 = ti
+dòng 325: đại từ, để Google tự xử lý: 各位 = các vị
+dòng 326: định dạng hỏng (không có " = "): 同学=người khác|kẻ khác|người ta
+dòng 328: định dạng hỏng (không có " = "): 同学们=bạn học|cùng học|học chung|bạn học|đồng môn|bạn cùng lớp|học trò|học sinh
+dòng 329: đại từ, để Google tự xử lý: 同学们 = các bạn học | các cùng học | các học chung | các bạn học | các đồng môn | các bạn cùng lớp | các học trò | các học sinh
+dòng 343: định dạng hỏng (không có " = "): 咱=các bạn học|các cùng học|các học chung|các bạn học|các đồng môn|các bạn cùng lớp|các học trò|các học sinh
+dòng 344: khóa 1 chữ: 咱 = ta
+dòng 345: định dạng hỏng (không có " = "): 咱们=ta
+dòng 346: đại từ, để Google tự xử lý: 咱们 = chúng ta | chúng mình
+dòng 347: đại từ, để Google tự xử lý: 咱俩 = hai ta
+dòng 348: khóa 1 chữ: 哥 = ca
+dòng 359: khóa 1 chữ: 国 = quốc
+dòng 367: khóa 1 chữ: 國 = quốc
+dòng 368: khóa 1 chữ: 園 = viên
+dòng 378: khóa 1 chữ: 坊 = phường
+dòng 380: khóa 1 chữ: 城 = thành
+dòng 383: khóa 1 chữ: 堂 = đường
+dòng 399: định dạng hỏng (không có " = "): 大伙儿=chúng ta|chúng mình
+dòng 400: đại từ, để Google tự xử lý: 大伙儿 = mọi người | tất cả mọi người
+dòng 441: đại từ, để Google tự xử lý: 大家 = mọi người
+dòng 442: định dạng hỏng (không có " = "): 大家伙儿=mọi người|tất cả mọi người
+dòng 443: đại từ, để Google tự xử lý: 大家伙儿 = mọi người | tất cả mọi người
+dòng 511: khóa lẫn ký tự lạ: 太，太子哥哥 = Thái, Thái tử ca ca
+dòng 533: định dạng hỏng (không có " = "): 她=mọi người|tất cả mọi người
+dòng 534: khóa 1 chữ: 她 = nàng
+dòng 535: định dạng hỏng (không có " = "): 她们=nàng
+dòng 536: đại từ, để Google tự xử lý: 她们 = các nàng | họ | các chị ấy | các cô ấy | các bà ấy
+dòng 537: đại từ, để Google tự xử lý: 她俩 = hai cô ấy
+dòng 542: khóa 1 chữ: 妈 = mẹ
+dòng 544: khóa lẫn ký tự lạ: 妖 phi = yêu phi
+dòng 553: khóa 1 chữ: 妹 = muội
+dòng 559: khóa 1 chữ: 姆 = mỗ
+dòng 560: khóa 1 chữ: 姊 = tỷ
+dòng 563: khóa 1 chữ: 姐 = tỷ
+dòng 571: khóa 1 chữ: 姨 = di
+dòng 575: khóa 1 chữ: 娘 = nương
+dòng 580: khóa 1 chữ: 婶 = thẩm
+dòng 583: khóa 1 chữ: 婿 = con rể
+dòng 587: khóa 1 chữ: 嫂 = tẩu
+dòng 612: định dạng hỏng (không có " = "): 它=các nàng|họ|các chị ấy|các cô ấy|các bà ấy
+dòng 613: khóa 1 chữ: 它 = nó
+dòng 614: định dạng hỏng (không có " = "): 它们=nó
+dòng 615: đại từ, để Google tự xử lý: 它们 = chúng | chúng nó
+dòng 616: khóa 1 chữ: 宅 = trạch
+dòng 618: khóa 1 chữ: 宗 = tông
+dòng 624: khóa 1 chữ: 宫 = cung
+dòng 628: khóa 1 chữ: 宮 = cung
+dòng 631: khóa 1 chữ: 家 = gia
+dòng 644: khóa 1 chữ: 寺 = tự
+dòng 645: khóa 1 chữ: 导 = đạo
+dòng 682: khóa lẫn ký tự lạ: 小姐er = tiểu thư nhi
+dòng 727: khóa 1 chữ: 少 = thiếu
+dòng 755: khóa 1 chữ: 局 = cục
+dòng 757: khóa 1 chữ: 居 = nhà
+dòng 760: khóa 1 chữ: 山 = sơn
+dòng 763: khóa 1 chữ: 屿 = tự
+dòng 769: khóa 1 chữ: 崖 = nhai
+dòng 771: khóa 1 chữ: 嶼 = tự
+dòng 772: khóa 1 chữ: 州 = châu
+dòng 786: khóa 1 chữ: 市 = thị
+dòng 791: khóa lẫn ký tự lạ: 师 muội = sư muội
+dòng 792: khóa lẫn ký tự lạ: 师 tỷ = sư tỷ
+dòng 817: khóa 1 chữ: 帝 = đế
+dòng 833: khóa 1 chữ: 帮 = bang
+dòng 838: khóa lẫn ký tự lạ: 干 sự = cán sự
+dòng 846: khóa 1 chữ: 庄 = trang
+dòng 848: khóa 1 chữ: 店 = điếm
+dòng 851: khóa 1 chữ: 府 = phủ
+dòng 857: khóa 1 chữ: 庵 = am
+dòng 863: khóa 1 chữ: 弟 = đệ
+dòng 883: khóa 1 chữ: 总 = tổng
+dòng 906: định dạng hỏng (không có " = "): 您=chúng|chúng nó
+dòng 907: khóa 1 chữ: 您 = ngài | ông | bà
+dòng 908: định dạng hỏng (không có " = "): 您们=ngài|ông|bà
+dòng 909: đại từ, để Google tự xử lý: 您们 = các ngài | các ông | các bà
+dòng 911: khóa 1 chữ: 懂 = tri
+dòng 912: định dạng hỏng (không có " = "): 我=các ngài|các ông|các bà
+dòng 913: khóa 1 chữ: 我 = ta
+dòng 914: định dạng hỏng (không có " = "): 我们=ta
+dòng 915: đại từ, để Google tự xử lý: 我们 = chúng ta | chúng tôi | chúng tao | chúng tớ
+dòng 976: định dạng hỏng (không có " = "): 旁人=chúng ta|chúng tôi|chúng tao|chúng tớ
+dòng 977: đại từ, để Google tự xử lý: 旁人 = người ngoài | người bên cạnh | người xung quanh
+dòng 993: khóa 1 chữ: 朝 = hướng
+dòng 1000: khóa 1 chữ: 村 = thôn
+dòng 1004: khóa 1 chữ: 某 = mỗ
+dòng 1017: khóa 1 chữ: 楼 = lầu
+dòng 1019: khóa 1 chữ: 樓 = lầu
+dòng 1027: khóa lẫn ký tự lạ: 武 đế = võ đế
+dòng 1029: khóa 1 chữ: 殿 = điện
+dòng 1032: khóa 1 chữ: 母 = mẫu
+dòng 1037: khóa 1 chữ: 氏 = thị
+dòng 1039: khóa 1 chữ: 河 = sông
+dòng 1045: khóa 1 chữ: 泽 = trạch
+dòng 1046: khóa 1 chữ: 洞 = động
+dòng 1048: khóa 1 chữ: 派 = phái
+dòng 1062: khóa 1 chữ: 父 = phụ
+dòng 1066: khóa 1 chữ: 爷 = gia
+dòng 1068: khóa 1 chữ: 爸 = ba
+dòng 1087: khóa 1 chữ: 王 = vương
+dòng 1115: khóa 1 chữ: 甸 = điện
+dòng 1118: khóa 1 chữ: 皇 = hoàng
+dòng 1149: khóa 1 chữ: 省 = tỉnh
+dòng 1168: khóa 1 chữ: 神 = thần
+dòng 1209: khóa 1 chữ: 經 = quản
+dòng 1212: khóa 1 chữ: 縣 = huyện
+dòng 1219: khóa 1 chữ: 经 = quản
+dòng 1235: khóa 1 chữ: 老 = lão
+dòng 1236: khóa lẫn ký tự lạ: 老9 = lão cửu
+dòng 1288: định dạng hỏng (không có " = "): 老师=người ngoài|người bên cạnh|người xung quanh
+dòng 1290: định dạng hỏng (không có " = "): 老师们=lão sư|thầy|cô|sư phụ
+dòng 1291: đại từ, để Google tự xử lý: 老师们 = các lão sư | các thầy | các cô | các sư phụ
+dòng 1344: định dạng hỏng (không có " = "): 自个儿=các lão sư|các thầy|các cô|các sư phụ
+dòng 1346: định dạng hỏng (không có " = "): 自己=bản thân|tự|tự mình
+dòng 1347: đại từ, để Google tự xử lý: 自己 = tự mình | chính mình | bản thân | mình | nhà
+dòng 1350: khóa 1 chữ: 舅 = cữu
+dòng 1362: khóa 1 chữ: 莊 = trang
+dòng 1366: khóa 1 chữ: 董 = đổng
+dòng 1395: định dạng hỏng (không có " = "): 诸位=chính mình|tự mình|bản thân|mình|nhà
+dòng 1396: đại từ, để Google tự xử lý: 诸位 = chư vị | các vị | các ngài
+dòng 1398: khóa 1 chữ: 谷 = cốc
+dòng 1422: khóa 1 chữ: 这 = này | đây | cái này
+dòng 1429: khóa lẫn ký tự lạ: 道 tổ = đạo tổ
+dòng 1441: khóa 1 chữ: 那 = đó | kia | cái đó | cái ấy | cái kia | vậy
+dòng 1446: khóa lẫn ký tự lạ: 郎중 = lang trung
+dòng 1447: khóa 1 chữ: 郡 = quận
+dòng 1464: khóa lẫn ký tự lạ: 金牌 luật sư = kim bài luật sư
+dòng 1465: khóa 1 chữ: 鎮 = trấn
+dòng 1467: khóa 1 chữ: 镇 = trấn
+dòng 1484: khóa 1 chữ: 門 = cửa
+dòng 1486: khóa 1 chữ: 閣 = các
+dòng 1488: khóa 1 chữ: 關 = quan
+dòng 1489: khóa 1 chữ: 门 = môn chủ
+dòng 1491: khóa 1 chữ: 阁 = các
+dòng 1508: khóa 1 chữ: 院 = viện
+dòng 1527: khóa 1 chữ: 館 = thái
+dòng 1528: khóa 1 chữ: 馆 = thái
+dòng 1537: khóa lẫn ký tự lạ: 驸ma gia = phò mã gia
+dòng 1559: khóa 1 chữ: 郎 = lang
+dòng 1560: định dạng hỏng (không có " = "): ﻿你自己=chư vị|các vị|các ngài

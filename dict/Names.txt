@@ -1,0 +1,12 @@
+# Danh sách tên riêng. Mỗi dòng một tên.
+#   张三=Trương Tam     -> ép dịch đúng như bạn viết
+#   张三丰=             -> để trống vế phải: tự đổi sang Hán Việt (Trương Tam Phong)
+#   张三丰              -> viết mỗi chữ Hán cũng được, tác dụng như dòng trên
+# Tên dài được ưu tiên hơn tên ngắn (张三丰 thắng 张三). Tên 1 chữ bị bỏ qua.
+# Mỗi truyện nên có một file riêng (ví dụ TienNghich.txt) rồi gõ tên file đó trong cài đặt extension.
+
+# Ví dụ (xóa dấu # ở đầu dòng để dùng):
+# 林动=Lâm Động
+# 青檀=Thanh Đàn
+# 青阳镇=
+# 灵石=linh thạch

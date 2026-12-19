@@ -1,0 +1,43 @@
+{
+  "metadata": {
+    "name": "Google Dịch (API riêng)",
+    "author": "me",
+    "version": 2,
+    "source": "https://translate.google.com",
+    "description": "Dịch truyện bằng Google Translate qua API Cloudflare Worker của riêng bạn, có từ điển Name/danh xưng/Hán Việt để dịch đúng tên.",
+    "locale": "vi_VN",
+    "regexp": "",
+    "type": "translate",
+    "nsfw": false,
+    "encrypt": false
+  },
+  "script": {
+    "language": "language.js",
+    "translate": "translate.js",
+    "style": "style.js"
+  },
+  "config": {
+    "api_url": {
+      "title": "URL API (vd: https://ten-ban.workers.dev)",
+      "default": "",
+      "mode": "input"
+    },
+    "api_token": {
+      "title": "Token (bỏ trống nếu API không đặt token)",
+      "default": "",
+      "mode": "input"
+    },
+    "dict_base": {
+      "title": "Link thư mục từ điển (chứa Names.txt, Titles.txt, PhienAm.txt). Bỏ trống nếu không dùng",
+      "default": "",
+      "mode": "input"
+    },
+    "names_file": {
+      "title": "Tên file Name của truyện này",
+      "default": "Names.txt",
+      "mode": "input"
+    },
+    "support_auto_detect": true,
+    "max_length": 3500
+  }
+}
