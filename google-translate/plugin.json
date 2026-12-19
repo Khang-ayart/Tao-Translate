@@ -2,7 +2,7 @@
   "metadata": {
     "name": "Google Dịch (API riêng)",
     "author": "me",
-    "version": 2,
+    "version": 3,
     "source": "https://translate.google.com",
     "description": "Dịch truyện bằng Google Translate qua API Cloudflare Worker của riêng bạn, có từ điển Name/danh xưng/Hán Việt để dịch đúng tên.",
     "locale": "vi_VN",
@@ -13,8 +13,9 @@
   },
   "script": {
     "language": "language.js",
-    "translate": "translate.js",
-    "style": "style.js"
+    "model": "model.js",
+    "style": "style.js",
+    "translate": "translate.js"
   },
   "config": {
     "api_url": {

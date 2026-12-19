@@ -41,6 +41,7 @@ function execute(text, from, to, source, model, style) {
       from: from,
       to: to,
       style: style || "default",
+      model: model || "auto",
       dict_base: readSetting("dict_base"),
       names: readSetting("names_file") || "Names.txt"
     })

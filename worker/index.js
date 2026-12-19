@@ -5,16 +5,19 @@
 //   { "text": "...", "from": "auto", "to": "vi",
 //     "style": "tienhiep" | "default",     // văn phong (tùy chọn)
 //     "dict_base": "https://.../dict/",     // thư mục chứa Names.txt, Titles.txt, PhienAm.txt (tùy chọn)
-//     "names": "Names.txt" }                // tên file names (tùy chọn)
+//     "names": "Names.txt",                 // tên file names (tùy chọn)
+//     "model": "auto" | "google" | "edge" }  // công cụ dịch (mặc định auto: Google, bị chặn thì Edge)
 //   trả về: { "text": "...", "warnings": [...] }
 //
 // Biến môi trường tùy chọn trong Cloudflare:
 //   TOKEN      : nếu đặt, request phải có header  Authorization: Bearer <TOKEN>
 //   DICT_BASE  : thư mục từ điển mặc định khi request không gửi dict_base
 
-const GOOGLE = "https://translate.googleapis.com/translate_a/single";
+const GOOGLE_HOSTS = ["translate.googleapis.com", "translate.google.com"];
+const UA =
+  "Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Mobile Safari/537.36";
 const CHUNK_SIZE = 3500; // chừa chỗ cho phần tên thay vào
-const CONCURRENCY = 3;
+const CONCURRENCY = 2;
 const MAX_TEXT = 60000;
 const DICT_TTL_MS = 5 * 60 * 1000;
 const MAX_DICT_BYTES = 8 * 1024 * 1024;
@@ -248,64 +251,121 @@ export function tienHiepStyle(text) {
 /* Google Translate                                                    */
 /* ------------------------------------------------------------------ */
 
-async function googleTranslate(q, from, to, attempt = 0) {
+async function googleTranslate(q, from, to) {
   const body = new URLSearchParams({
-    client: "gtx",
-    sl: from,
-    tl: to,
-    dt: "t",
-    dj: "0",
-    ie: "UTF-8",
-    oe: "UTF-8",
-    q,
-  });
-  let res;
-  try {
-    res = await fetch(GOOGLE, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8",
-        "User-Agent":
-          "Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Mobile Safari/537.36",
-      },
-      body: body.toString(),
-    });
-  } catch (e) {
-    if (attempt < 2) return googleTranslate(q, from, to, attempt + 1);
-    throw new Error("Không kết nối được Google: " + e.message);
-  }
-  if (res.status === 429 || res.status >= 500) {
-    if (attempt < 3) {
-      await new Promise((r) => setTimeout(r, 600 * (attempt + 1)));
-      return googleTranslate(q, from, to, attempt + 1);
+    client: "gtx", sl: from, tl: to, dt: "t", dj: "0", ie: "UTF-8", oe: "UTF-8", q,
+  }).toString();
+  let lastStatus = 0;
+  for (let round = 0; round < 2; round++) {
+    if (round > 0) await new Promise((r) => setTimeout(r, 700));
+    for (const host of GOOGLE_HOSTS) {
+      let res;
+      try {
+        res = await fetch("https://" + host + "/translate_a/single", {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8", "User-Agent": UA },
+          body,
+        });
+      } catch (e) {
+        continue;
+      }
+      if (!res.ok) {
+        lastStatus = res.status;
+        continue; // 429, 403, 5xx: thử địa chỉ khác
+      }
+      let data;
+      try {
+        data = await res.json();
+      } catch (e) {
+        lastStatus = 200;
+        continue;
+      }
+      if (Array.isArray(data) && Array.isArray(data[0])) {
+        return data[0].map((seg) => (seg && seg[0]) || "").join("");
+      }
     }
-    throw new Error("Google giới hạn tốc độ (HTTP " + res.status + "), thử lại sau");
   }
-  if (!res.ok) throw new Error("Google trả về HTTP " + res.status);
+  throw new Error("Google từ chối (HTTP " + (lastStatus || "không kết nối được") + ")");
+}
+
+// Microsoft Edge Translate: miễn phí, lấy token tạm rồi gọi API.
+let edgeToken = { v: "", t: 0 };
+const EDGE_LANG = { auto: "", zh: "zh-Hans", "zh-CN": "zh-Hans", "zh-TW": "zh-Hant" };
+function edgeLang(l) {
+  return Object.prototype.hasOwnProperty.call(EDGE_LANG, l) ? EDGE_LANG[l] : l;
+}
+async function edgeAuth(force) {
+  if (!force && edgeToken.v && Date.now() - edgeToken.t < 8 * 60 * 1000) return edgeToken.v;
+  const res = await fetch("https://edge.microsoft.com/translate/auth", { headers: { "User-Agent": UA } });
+  if (!res.ok) throw new Error("Edge cấp token lỗi HTTP " + res.status);
+  const v = (await res.text()).trim();
+  if (!v) throw new Error("Edge không trả token");
+  edgeToken = { v, t: Date.now() };
+  return v;
+}
+async function edgeTranslate(q, from, to, retried = false) {
+  const token = await edgeAuth(retried);
+  const qs = new URLSearchParams({ "api-version": "3.0", to: edgeLang(to) || "vi" });
+  const f = edgeLang(from);
+  if (f) qs.set("from", f);
+  const res = await fetch("https://api-edge.cognitive.microsofttranslator.com/translate?" + qs.toString(), {
+    method: "POST",
+    headers: { Authorization: "Bearer " + token, "Content-Type": "application/json", "User-Agent": UA },
+    body: JSON.stringify([{ Text: q }]),
+  });
+  if ((res.status === 401 || res.status === 403) && !retried) return edgeTranslate(q, from, to, true);
+  if (!res.ok) throw new Error("Edge trả về HTTP " + res.status);
   const data = await res.json();
-  if (!Array.isArray(data) || !Array.isArray(data[0])) {
-    throw new Error("Google trả về dữ liệu lạ");
+  const t = data && data[0] && data[0].translations && data[0].translations[0] && data[0].translations[0].text;
+  if (typeof t !== "string") throw new Error("Edge trả về dữ liệu lạ");
+  return t;
+}
+
+// Chọn công cụ dịch. "auto": Google trước, nếu Google bị chặn thì dùng Edge
+// (và nhớ 60 giây là Google đang chặn để khỏi chờ lại).
+let googleBadUntil = 0;
+async function engineTranslate(q, from, to, engine, notes) {
+  if (engine === "edge") return edgeTranslate(q, from, to);
+  if (engine === "google") return googleTranslate(q, from, to);
+  let gErr = "";
+  if (Date.now() >= googleBadUntil) {
+    try {
+      return await googleTranslate(q, from, to);
+    } catch (e) {
+      gErr = e.message;
+      googleBadUntil = Date.now() + 60000;
+    }
   }
-  return data[0].map((seg) => (seg && seg[0]) || "").join("");
+  try {
+    const out = await edgeTranslate(q, from, to);
+    if (notes && !notes.includes("Đã dùng Edge Translate vì Google đang chặn")) {
+      notes.push("Đã dùng Edge Translate vì Google đang chặn");
+    }
+    return out;
+  } catch (e) {
+    googleBadUntil = 0;
+    throw new Error((gErr ? gErr + "; " : "") + "Edge lỗi: " + e.message);
+  }
 }
 
 // Dịch một mảnh, có bảo vệ tên nếu có từ điển.
-export async function translateChunk(text, from, to, g, warnings) {
-  if (!g || !g.re) return googleTranslate(text, from, to);
+export async function translateChunk(text, from, to, g, warnings, engine = "auto") {
+  const tr = (q) => engineTranslate(q, from, to, engine, warnings);
+  if (!g || !g.re) return tr(text);
   g.re.lastIndex = 0;
-  if (!g.re.test(text)) return googleTranslate(text, from, to);
+  if (!g.re.test(text)) return tr(text);
   g.re.lastIndex = 0;
 
   const a = protectInline(text, g);
-  const outA = tidy(await googleTranslate(a.text, from, to));
+  const outA = tidy(await tr(a.text));
   const lower = outA.toLowerCase();
   const lost = a.used.filter((vi) => !lower.includes(vi.toLowerCase()));
   if (!lost.length) return outA;
 
-  // Google làm hỏng ít nhất một tên: dịch lại mảnh này bằng placeholder.
+  // Làm hỏng ít nhất một tên: dịch lại mảnh này bằng placeholder.
   g.re.lastIndex = 0;
   const b = protectPlaceholder(text, g);
-  const outB = tidy(restorePlaceholder(await googleTranslate(b.text, from, to), b.list));
+  const outB = tidy(restorePlaceholder(await tr(b.text), b.list));
   const lowerB = outB.toLowerCase();
   const stillLost = b.list.filter((vi) => !lowerB.includes(vi.toLowerCase()));
   if (stillLost.length < lost.length) return outB;
@@ -313,7 +373,7 @@ export async function translateChunk(text, from, to, g, warnings) {
   return outA;
 }
 
-export async function translateAll(text, from, to, g = null, style = "default", warnings = []) {
+export async function translateAll(text, from, to, g = null, style = "default", warnings = [], engine = "auto") {
   const chunks = splitText(text);
   const out = new Array(chunks.length);
   let next = 0;
@@ -321,7 +381,7 @@ export async function translateAll(text, from, to, g = null, style = "default", 
     while (next < chunks.length) {
       const i = next++;
       const c = chunks[i].text;
-      out[i] = c.trim() === "" ? c : await translateChunk(c, from, to, g, warnings);
+      out[i] = c.trim() === "" ? c : await translateChunk(c, from, to, g, warnings, engine);
     }
   }
   await Promise.all(Array.from({ length: Math.min(CONCURRENCY, chunks.length) }, run));
@@ -362,13 +422,15 @@ export default {
     const style = (payload.style || "default").toString();
     const base = ((payload.dict_base || (env && env.DICT_BASE) || "") + "").trim();
     const namesFile = ((payload.names || "Names.txt") + "").trim();
+    let engine = ((payload.model || payload.engine || (env && env.ENGINE) || "auto") + "").trim().toLowerCase();
+    if (!["auto", "google", "edge"].includes(engine)) engine = "auto";
     if (!text.trim()) return json({ text: "" });
     if (text.length > MAX_TEXT) return json({ error: "Văn bản quá dài (tối đa " + MAX_TEXT + " ký tự)" }, 413);
 
     const warnings = [];
     try {
       const g = base ? await getGlossary({ base, namesFile, style }, warnings) : null;
-      const result = await translateAll(text, from, to, g, style, warnings);
+      const result = await translateAll(text, from, to, g, style, warnings, engine);
       return json(warnings.length ? { text: result, warnings } : { text: result });
     } catch (e) {
       return json({ error: e.message }, 502);

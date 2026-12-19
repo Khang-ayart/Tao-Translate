@@ -54,6 +54,13 @@ Sửa file trên GitHub xong, tối đa khoảng 5 phút sau Worker mới đọc
 
 Không dùng được: `VietPhrase` (43MB), `Rule_new.txt`, bộ rule số `v22`. Chúng viết cho engine QT của vBook, còn ở đây Google lo phần dịch câu và số.
 
+## Công cụ dịch và lỗi 429
+
+Google hay chặn Worker (lỗi "HTTP 429") vì IP của Cloudflare dùng chung. Vì vậy extension có mục chọn **công cụ dịch** trong vBook:
+
+- **Tự động** (khuyên dùng): dùng Google, nếu Google chặn thì tự chuyển sang Microsoft Edge Translate.
+- **Chỉ Google** hoặc **Chỉ Edge**.
+
 ## Khi gặp lỗi
 
 - "Chưa nhập URL API": chưa điền ô URL API.
